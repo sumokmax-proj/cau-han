@@ -38,6 +38,8 @@ async function openApp(opts = {}) {
       window.fetch = opts.fetch || diskFetch;
       // jsdom의 Audio.play()는 구현되어 있지 않다. 기본은 '파일 없음'처럼 재생 실패로 응답한다(앱이 기계 음성으로 넘어가는 경로)
       window.Audio = function () { this.addEventListener = () => {}; this.pause = () => {}; this.play = () => Promise.reject(new Error('no audio in jsdom')); };
+      // v3 저장값(cauhan-v3). 기본은 '한자어부터' 시작한 사용자라 기존 테스트의 홈 화면이 그대로다. opts.v3 = null이면 비워 둔다(첫 방문).
+      if (opts.v3 !== null) window.localStorage.setItem('cauhan-v3', JSON.stringify(opts.v3 || { v: 3, start: 'W' }));
       if (opts.beforeParse) opts.beforeParse(window);
       window.addEventListener('error', (ev) => errors.push(`window.error: ${ev.message}`));
       window.addEventListener('unhandledrejection', (ev) => errors.push(`unhandledrejection: ${ev.reason}`));

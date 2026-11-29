@@ -1,6 +1,8 @@
 /* Cầu Hàn — 단어 엔진과 화면. 여러 classic script가 전역 렉시컬 범위(const/let)를 공유한다. 빌드 없음. 순서: app.js → (v3 파일들) → boot.js */
 /* ---------- content: 단어는 content/words.json에서 읽는다. t: A same / B said differently / C false friend. reviewed:true만 보인다 ---------- */
 const D=[];
+/* v3 화면·동작 등록부: shell.js가 채운다. POST는 화면을 그린 뒤 실행할 함수들 */
+const SCREENS={},ACTS={},POST=[];
 
 const RULES=[
 ['ㄱ','-c, -ch',[['확','確','xác'],['책','責','trách'],['목','目','mục'],['약','約','ước']]],
@@ -146,7 +148,7 @@ const med=a=>{const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2
 const durTxt=ss.length?'중앙값 '+med(ss)+' / 마지막 '+ss[ss.length-1]+' (끝까지 한 세션 '+ss.length+'개)':'-';
 const knTxt=sn.length?Math.round(kn.length/sn.length*100)+'% ('+kn.length+'/'+sn.length+')':'-';
 const L=['Cầu Hàn POC 리포트','사용한 날: '+days.size+'일','학습: '+sn.length+'/'+D.length+' (이미 앎: '+kn.length+')','퀴즈 정답: '+ok+'/'+q.length,'세션 길이(초): '+durTxt,'이미 앎 비율: '+knTxt,
-'많이 틀린 단어: '+(worst.map(d=>d.k+' ×'+st.cards[d.k].no).join(', ')||'-'),'세션 평가 – 지루함 '+r[1]+' / 보통 '+r[2]+' / 유익함 '+r[3],'의견:'];
+'많이 틀린 단어: '+(worst.map(d=>d.k+' ×'+st.cards[d.k].no).join(', ')||'-'),'세션 평가 – 지루함 '+r[1]+' / 보통 '+r[2]+' / 유익함 '+r[3],v3line(),'의견:'];
 st.fb.filter(f=>f.txt).forEach(f=>L.push('- '+new Date(f.t).toISOString().slice(0,10)+(f.r?' ['+['','지루함','보통','유익함'][f.r]+'] ':' ')+f.txt));
 L.push('DATA '+JSON.stringify({cards:st.cards,log:st.log.slice(-200)}));return L.join('\n');};
 
@@ -164,14 +166,16 @@ const head=()=>`<div class="head"><h1>Cầu Hàn</h1><button class="lang" data-a
 const sub=(title,back)=>`<div class="sbar"><button class="x" data-act="${back||'home'}" aria-label="${t('back')}">‹</button><h2>${title}</h2></div>`;
 const stat=(v,l)=>`<div class="st"><b>${v}</b><span>${l}</span></div>`;
 
-const rHome=()=>{const c=counts();const nx=D.find(d=>!seen(d.k));const h=nx||D[Math.floor(Math.random()*D.length)];
+const rHome=()=>{if(typeof needChooser==='function'&&needChooser())return head()+chooser();
+const top=typeof todayV3==='function'?todayV3():'';
+if(!showWords())return `${head()}<p class="tag">${t('tagline')}</p>${top}<p class="foot">${t('sample')} · ${synth?t('voiceNote'):t('noVoice')}</p>`;
+const c=counts();const nx=D.find(d=>!seen(d.k));const h=nx||D[Math.floor(Math.random()*D.length)];
 const hj=new Set();let tr=0;D.forEach(d=>{if(seen(d.k)){d.s.forEach(x=>hj.add(x[1]));if(d.t==='C')tr++;}});
 const cap=nx?t('tease'+h.t,{hv:h.hv}):h.vi;const can=c.due+c.fresh>0;
-return `${head()}<p class="tag">${t('tagline')}</p>
+return `${head()}<p class="tag">${t('tagline')}</p>${top}
 <button class="hero" data-act="${can?'start':'book'}">${bridge(h)}<p class="cap"><span class="kw2">${h.k}</span>${cap}</p></button>
 <div class="stats">${stat(c.learned+'/'+D.length,t('learned'))}${stat(c.due,t('due'))}${stat(hj.size,t('hanja'))}${stat(tr,t('traps'))}<div class="st sstamp"><i aria-hidden="true"></i>${t('sealCount',{n:`<b>${D.filter(d=>sealOf(d.k)).length}</b>`})}</div></div>
 ${can?`<button class="btn big" data-act="start">${t('start')}</button><p class="sub">${t('startSub',{n:c.fresh,r:c.due})}</p>`:`<p class="none">${t('nothing')}</p>`}
-<nav class="nav"><button data-act="book">${t('book')}</button><button data-act="rules">${t('rules')}</button><button data-act="fb">${t('feedback')}</button></nav>
 <p class="foot">${t('sample')} · ${synth?t('voiceNote'):t('noVoice')}</p>`;};
 
 const rLearn=(it,d)=>{const top=`<div class="word"><span class="kw">${d.k}</span>${spk(d.k)}</div>`;
@@ -205,16 +209,16 @@ ${cs.length?`<h3>${t('trapsToday')}</h3><ul class="trapl">${cs.map(d=>`<li><span
 <button class="btn" data-act="home">${t('home')}</button>${left?`<button class="btn2" data-act="start">${t('learnMore')}</button>`:''}</div>`;};
 
 const rBook=()=>{const list=D.filter(d=>bookF==='all'||d.t===bookF);
-return `${sub(t('book'))}<div class="chips">${['all','A','B','C'].map(f=>`<button class="chip${bookF===f?' on':''}" data-act="filter" data-f="${f}">${t(f==='all'?'fall':'f'+f)}</button>`).join('')}</div>
+return `${sub(t('tDict'))}${dictNav('book')}<div class="chips">${['all','A','B','C'].map(f=>`<button class="chip${bookF===f?' on':''}" data-act="filter" data-f="${f}">${t(f==='all'?'fall':'f'+f)}</button>`).join('')}</div>
 <p class="hint">${t('sealHint')}</p>
 <ul class="list">${list.map(d=>`<li><button class="row" data-act="open" data-k="${d.k}"><span class="rk">${d.k}</span><span class="rh">${d.hj} · ${d.hv}</span><span class="rv">${d.vi}</span>${sealOf(d.k)?stamp(d,sealOf(d.k)):'<span class="stp s0" aria-hidden="true"></span>'}<span class="dot d${d.t}${seen(d.k)?' on':''}"></span></button></li>`).join('')}</ul>`;};
 
 const rDetail=()=>{const d=byK[openK];return `${sub(d.k,'book')}<div class="word"><span class="kw">${d.k}</span>${spk(d.k)}</div>${bridge(d)}${meta(d,true)}${sents(d,4)}`;};
 
-const rRules=()=>`${sub(t('rules'))}<p>${t('rulesIntro')}</p><p class="mut">${t('rulesEx')}</p>
+const rRules=()=>`${sub(t('tDict'))}${dictNav('rules')}<p>${t('rulesIntro')}</p><p class="mut">${t('rulesEx')}</p>
 ${RULES.map(r=>`<div class="rr"><div class="jamo">${r[0]}</div><div><div class="end">→ ${r[1]}</div><div class="exs">${r[2].map(x=>`<button class="ex" data-act="say" data-t="${x[0]}"><span class="kr">${x[0]}</span><span class="h">${x[1]}</span>${x[2]}</button>`).join('')}</div></div></div>`).join('')}`;
 
-const rFb=()=>{const c=counts();return `${sub(t('feedback'))}<div class="stats">${stat(c.learned+'/'+D.length,t('learned'))}${stat(c.due,t('due'))}${stat(st.fb.length,t('feedback'))}${stat(new Set(st.log.map(l=>new Date(l.t).toDateString())).size,st.ui==='vi'?'Ngày dùng':'사용일')}</div>
+const rFb=()=>{const c=counts();return `${sub(t('me'))}${meTop()}<h3>${t('feedback')}</h3><div class="stats">${stat(c.learned+'/'+D.length,t('learned'))}${stat(c.due,t('due'))}${stat(st.fb.length,t('feedback'))}${stat(new Set(st.log.map(l=>new Date(l.t).toDateString())).size,st.ui==='vi'?'Ngày dùng':'사용일')}</div>
 <label for="fbtxt" class="q" style="display:block">${t('fbAsk')}</label><textarea id="fbtxt" rows="4" placeholder="${t('fbPh')}"></textarea>
 <button class="btn" data-act="savefb">${t('saveFb')}</button>${fbMsg?`<p class="okmsg">${fbMsg}</p>`:''}
 <h3>${t('report')}</h3><p class="mut">${t('reportHint')}</p><textarea id="rep" rows="5" readonly></textarea><button class="btn2" data-act="copy">${t('copy')}</button>
@@ -222,9 +226,10 @@ const rFb=()=>{const c=counts();return `${sub(t('feedback'))}<div class="stats">
 
 const app=document.getElementById('app');
 const render=()=>{const ta=document.getElementById('fbtxt');if(ta)draft=ta.value;
-let h;if(scr==='ses'&&cur())h=rSes();else if(scr==='done'&&ses)h=rDone();else if(scr==='book')h=rBook();else if(scr==='detail'&&openK)h=rDetail();else if(scr==='rules')h=rRules();else if(scr==='fb')h=rFb();else{scr='home';h=rHome();}
+let h;if(SCREENS[scr])h=SCREENS[scr]();else if(scr==='ses'&&cur())h=rSes();else if(scr==='done'&&ses)h=rDone();else if(scr==='book')h=rBook();else if(scr==='detail'&&openK)h=rDetail();else if(scr==='rules')h=rRules();else if(scr==='fb')h=rFb();else{scr='home';h=rHome();}
+if(!NOTAB.includes(scr))h+=tabbar();
 app.innerHTML=h;document.documentElement.lang=st.ui;
-const t2=document.getElementById('fbtxt');if(t2)t2.value=draft;const rep=document.getElementById('rep');if(rep)rep.value=report();};
+const t2=document.getElementById('fbtxt');if(t2)t2.value=draft;const rep=document.getElementById('rep');if(rep)rep.value=report();POST.forEach(f=>f());};
 
 const MOVE=['start','home','book','rules','fb','open','next'];
 app.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
@@ -251,9 +256,10 @@ save();ta.value='';draft='';fbMsg=t('thanks');break;}
 case 'copy':{const txt=report();const sel=()=>{const r=document.getElementById('rep');if(r){r.focus();r.select();}};
 try{navigator.clipboard.writeText(txt).then(()=>{b.textContent=t('copied');},sel);}catch(e){sel();}return;}
 case 'testdue':D.forEach(d=>{if(seen(d.k))st.cards[d.k].due=0;});save();fbMsg=t('testDone');break;
-case 'reset':if(!resetArm)resetArm=true;else{st.cards={};st.log=[];st.fb=[];resetArm=false;save();fbMsg=t('resetDone');}break;
+case 'reset':if(!resetArm)resetArm=true;else{st.cards={};st.log=[];st.fb=[];resetArm=false;save();const dr=s3.draft;s3=S3DEF();s3.draft=dr;save3();fbMsg=t('resetDone');}break;
+default:{const f=ACTS[a];if(!f||f(b)===false)return;}
 }
-render();if(MOVE.includes(a))window.scrollTo(0,0);});
+render();if(MOVE.includes(a)||(ACTS[a]&&ACTS[a].move))window.scrollTo(0,0);});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;
 if(/^[1-4]$/.test(e.key)){const bs=app.querySelectorAll('.opt:not([disabled])');const b=bs[+e.key-1];if(b)b.click();}
-else if(e.key==='Enter'){const n=app.querySelector('[data-act=next]');if(n)n.click();}});
+else if(e.key==='Enter'){const n=app.querySelector('[data-act=next],[data-act=lnext]');if(n)n.click();}});
