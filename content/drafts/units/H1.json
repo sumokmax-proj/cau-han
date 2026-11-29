@@ -1,0 +1,66 @@
+{
+  "id": "H1",
+  "level": 0,
+  "title": { "vi": "Nguyên âm cơ bản và ㅁ ㄴ ㄹ ㅇ", "ko": "기본 모음과 ㅁ ㄴ ㄹ ㅇ" },
+  "can": { "vi": "Đọc được những từ tiếng Hàn đầu tiên", "ko": "첫 한국어 단어를 읽을 수 있다" },
+  "stamp": "아",
+  "letters": [
+    { "ch": "ㅏ", "say": "아", "hint": "a", "reviewed": false },
+    { "ch": "ㅓ", "say": "어", "hint": "ơ, miệng mở rộng hơn", "reviewed": false },
+    { "ch": "ㅗ", "say": "오", "hint": "ô, tròn môi", "reviewed": false },
+    { "ch": "ㅜ", "say": "우", "hint": "u", "reviewed": false },
+    { "ch": "ㅡ", "say": "으", "hint": "ư", "reviewed": false },
+    { "ch": "ㅣ", "say": "이", "hint": "i", "reviewed": false },
+    { "ch": "ㅁ", "say": "마", "hint": "m", "reviewed": false },
+    { "ch": "ㄴ", "say": "나", "hint": "n", "reviewed": false },
+    { "ch": "ㄹ", "say": "라", "hint": "giữa r và l", "reviewed": false },
+    { "ch": "ㅇ", "say": "아", "hint": "đứng đầu thì không đọc; đứng cuối đọc như ng", "reviewed": false }
+  ],
+  "vocab": [
+    { "k": "아이", "vi": "đứa trẻ", "origin": "native", "reviewed": false },
+    { "k": "오이", "vi": "dưa chuột", "origin": "native", "reviewed": false },
+    { "k": "이마", "vi": "trán", "origin": "native", "reviewed": false },
+    { "k": "나무", "vi": "cây", "origin": "native", "reviewed": false },
+    { "k": "머리", "vi": "đầu, tóc", "origin": "native", "reviewed": false },
+    { "k": "어머니", "vi": "mẹ", "origin": "native", "reviewed": false },
+    { "k": "우리", "vi": "chúng tôi, chúng ta", "origin": "native", "reviewed": false },
+    { "k": "나라", "vi": "đất nước", "origin": "native", "reviewed": false }
+  ],
+  "lessons": [
+    {
+      "id": "H1-1",
+      "title": { "vi": "6 nguyên âm cơ bản", "ko": "기본 모음 6개" },
+      "steps": [
+        { "t": "intro", "vi": "Chữ Hàn ghép thành từng khối âm tiết. Mỗi khối có phụ âm đầu và nguyên âm. Nguyên âm đứng một mình thì đặt ㅇ (không đọc) phía trước: ㅏ → 아.", "ko": "한글은 음절 블록으로 쓴다. 블록마다 첫 자음과 모음이 있다. 모음만 쓸 때는 앞에 소리 없는 ㅇ을 붙인다: ㅏ → 아." },
+        { "t": "letter", "ch": "ㅏ" }, { "t": "letter", "ch": "ㅓ" }, { "t": "letter", "ch": "ㅗ" },
+        { "t": "letter", "ch": "ㅜ" }, { "t": "letter", "ch": "ㅡ" }, { "t": "letter", "ch": "ㅣ" },
+        { "t": "listen", "pool": ["ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ"], "n": 5 }
+      ]
+    },
+    {
+      "id": "H1-2",
+      "title": { "vi": "Phụ âm ㅁ ㄴ ㄹ ㅇ", "ko": "자음 ㅁ ㄴ ㄹ ㅇ" },
+      "steps": [
+        { "t": "intro", "vi": "Phụ âm đứng bên trái hoặc phía trên nguyên âm. ㅁ + ㅏ = 마.", "ko": "자음은 모음의 왼쪽이나 위에 온다. ㅁ + ㅏ = 마." },
+        { "t": "letter", "ch": "ㅁ" }, { "t": "letter", "ch": "ㄴ" }, { "t": "letter", "ch": "ㄹ" }, { "t": "letter", "ch": "ㅇ" },
+        { "t": "build", "target": "마", "cons": ["ㅁ", "ㄴ", "ㄹ"], "vows": ["ㅏ", "ㅓ", "ㅗ"] },
+        { "t": "build", "target": "노", "cons": ["ㅁ", "ㄴ", "ㄹ"], "vows": ["ㅓ", "ㅗ", "ㅜ"] },
+        { "t": "build", "target": "루", "cons": ["ㄴ", "ㄹ", "ㅇ"], "vows": ["ㅗ", "ㅜ", "ㅡ"] },
+        { "t": "build", "target": "미", "cons": ["ㅁ", "ㄴ", "ㅇ"], "vows": ["ㅡ", "ㅣ", "ㅏ"] },
+        { "t": "listen", "pool": ["ㅁ", "ㄴ", "ㄹ"], "n": 3 }
+      ]
+    },
+    {
+      "id": "H1-3",
+      "title": { "vi": "Đọc những từ đầu tiên", "ko": "첫 단어 읽기" },
+      "steps": [
+        { "t": "pair", "a": "어", "b": "오" },
+        { "t": "pair", "a": "우", "b": "으" },
+        { "t": "pair", "a": "머", "b": "모" },
+        { "t": "read", "pool": ["아이", "오이", "이마", "나무", "머리", "어머니", "우리", "나라"], "n": 6 }
+      ]
+    },
+    { "id": "H1-4", "title": { "vi": "Kiểm tra bài", "ko": "과 점검" }, "steps": [{ "t": "check", "n": 8 }] }
+  ],
+  "reviewed": false
+}

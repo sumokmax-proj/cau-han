@@ -1,0 +1,17 @@
+{
+  "note": "코스 지도. 단계와 과의 순서만 담는다. 과 내용은 file의 JSON에 있고, 그 파일의 reviewed:true 항목만 앱에 보인다(초안 보기 모드 제외). 단계 이름은 화면 문구(js의 T)에 있다.",
+  "levels": [
+    { "n": 0, "units": ["H1", "H2", "H3", "H4", "H5", "H6"] },
+    { "n": 1, "units": ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"] },
+    { "n": 2, "units": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10"] },
+    { "n": 3, "count": 10 },
+    { "n": 4, "count": 10 },
+    { "n": 5, "units": ["W1"] }
+  ],
+  "units": {
+    "H1": { "file": "content/drafts/units/H1.json" },
+    "H2": { "file": "content/drafts/units/H2.json" },
+    "W1": { "type": "words" }
+  },
+  "reviewed": true
+}

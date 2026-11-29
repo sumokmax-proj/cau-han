@@ -1,0 +1,72 @@
+{
+  "id": "H2",
+  "level": 0,
+  "title": { "vi": "ㄱ ㄷ ㅂ ㅅ ㅈ, ㅑ ㅕ ㅛ ㅠ và phụ âm cuối -m -n -ng", "ko": "ㄱ ㄷ ㅂ ㅅ ㅈ, ㅑ ㅕ ㅛ ㅠ, 받침 ㅁ ㄴ ㅇ" },
+  "can": { "vi": "Đọc từ có phụ âm cuối, thấy âm cuối giống tiếng Việt", "ko": "받침 있는 단어를 읽고, 받침이 베트남어 끝소리와 닮았음을 안다" },
+  "stamp": "맘",
+  "letters": [
+    { "ch": "ㄱ", "say": "가", "hint": "giữa k và g", "reviewed": false },
+    { "ch": "ㄷ", "say": "다", "hint": "giữa t và đ", "reviewed": false },
+    { "ch": "ㅂ", "say": "바", "hint": "giữa p và b", "reviewed": false },
+    { "ch": "ㅅ", "say": "사", "hint": "x", "reviewed": false },
+    { "ch": "ㅈ", "say": "자", "hint": "gần giống ch", "reviewed": false },
+    { "ch": "ㅑ", "say": "야", "hint": "ya", "reviewed": false },
+    { "ch": "ㅕ", "say": "여", "hint": "yơ", "reviewed": false },
+    { "ch": "ㅛ", "say": "요", "hint": "yô", "reviewed": false },
+    { "ch": "ㅠ", "say": "유", "hint": "yu", "reviewed": false }
+  ],
+  "vocab": [
+    { "k": "고기", "vi": "thịt", "origin": "native", "reviewed": false },
+    { "k": "바다", "vi": "biển", "origin": "native", "reviewed": false },
+    { "k": "다리", "vi": "chân; cây cầu", "origin": "native", "reviewed": false },
+    { "k": "아버지", "vi": "bố", "origin": "native", "reviewed": false },
+    { "k": "바지", "vi": "quần", "origin": "native", "reviewed": false },
+    { "k": "엄마", "vi": "mẹ (thân mật)", "origin": "native", "reviewed": false },
+    { "k": "사람", "vi": "người", "origin": "native", "reviewed": false },
+    { "k": "이름", "vi": "tên", "origin": "native", "reviewed": false },
+    { "k": "돈", "vi": "tiền", "origin": "native", "reviewed": false },
+    { "k": "사랑", "vi": "tình yêu", "origin": "native", "reviewed": false }
+  ],
+  "lessons": [
+    {
+      "id": "H2-1",
+      "title": { "vi": "Phụ âm ㄱ ㄷ ㅂ ㅅ ㅈ", "ko": "자음 ㄱ ㄷ ㅂ ㅅ ㅈ" },
+      "steps": [
+        { "t": "letter", "ch": "ㄱ" }, { "t": "letter", "ch": "ㄷ" }, { "t": "letter", "ch": "ㅂ" }, { "t": "letter", "ch": "ㅅ" }, { "t": "letter", "ch": "ㅈ" },
+        { "t": "build", "target": "고", "cons": ["ㄱ", "ㄷ", "ㅂ"], "vows": ["ㅏ", "ㅗ", "ㅜ"] },
+        { "t": "build", "target": "더", "cons": ["ㄱ", "ㄷ", "ㅈ"], "vows": ["ㅓ", "ㅗ", "ㅣ"] },
+        { "t": "build", "target": "부", "cons": ["ㅂ", "ㅁ", "ㅅ"], "vows": ["ㅜ", "ㅡ", "ㅏ"] },
+        { "t": "build", "target": "지", "cons": ["ㅅ", "ㅈ", "ㄷ"], "vows": ["ㅣ", "ㅏ", "ㅓ"] },
+        { "t": "listen", "pool": ["ㄱ", "ㄷ", "ㅂ", "ㅅ", "ㅈ"], "n": 4 }
+      ]
+    },
+    {
+      "id": "H2-2",
+      "title": { "vi": "Nguyên âm ㅑ ㅕ ㅛ ㅠ", "ko": "모음 ㅑ ㅕ ㅛ ㅠ" },
+      "steps": [
+        { "t": "intro", "vi": "Thêm một nét vào nguyên âm cơ bản thì có âm y phía trước: ㅏ → ㅑ (a → ya).", "ko": "기본 모음에 획 하나를 더하면 앞에 y 소리가 붙는다: ㅏ → ㅑ." },
+        { "t": "letter", "ch": "ㅑ" }, { "t": "letter", "ch": "ㅕ" }, { "t": "letter", "ch": "ㅛ" }, { "t": "letter", "ch": "ㅠ" },
+        { "t": "pair", "a": "오", "b": "요" },
+        { "t": "listen", "pool": ["ㅑ", "ㅕ", "ㅛ", "ㅠ"], "n": 3 },
+        { "t": "read", "pool": ["고기", "바다", "다리", "아버지", "바지"], "n": 4 }
+      ]
+    },
+    {
+      "id": "H2-3",
+      "title": { "vi": "Phụ âm cuối -m -n -ng", "ko": "받침 ㅁ ㄴ ㅇ" },
+      "steps": [
+        { "t": "intro", "vi": "Phụ âm đặt ở dưới cùng khối chữ là phụ âm cuối (받침). Tin vui: ㅁ ㄴ ㅇ ở cuối đọc giống -m, -n, -ng trong tiếng Việt.", "ko": "블록 맨 아래 자음이 받침이다. ㅁ ㄴ ㅇ 받침은 베트남어 끝소리 -m, -n, -ng와 비슷하다." },
+        { "t": "batchim", "base": "마", "fin": "ㅁ", "vi": "-m" },
+        { "t": "bridge", "fin": "ㅁ", "vi": "-m" },
+        { "t": "batchim", "base": "마", "fin": "ㄴ", "vi": "-n" },
+        { "t": "bridge", "fin": "ㄴ", "vi": "-n" },
+        { "t": "batchim", "base": "마", "fin": "ㅇ", "vi": "-ng" },
+        { "t": "bridge", "fin": "ㅇ", "vi": "-ng / -nh" },
+        { "t": "pair", "a": "반", "b": "방" },
+        { "t": "read", "pool": ["엄마", "사람", "이름", "돈", "사랑"], "n": 4 }
+      ]
+    },
+    { "id": "H2-4", "title": { "vi": "Kiểm tra bài", "ko": "과 점검" }, "steps": [{ "t": "check", "n": 8 }] }
+  ],
+  "reviewed": false
+}
