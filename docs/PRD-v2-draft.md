@@ -1,5 +1,7 @@
 # Cầu Hàn PRD v2 초안 — 처음부터 배우는 한국어 코스
 
+> **대체됨 (2026-11-29)**: Max의 결정(한글 초보 포함, 회사 배경 삭제, 종합 플랫폼으로 재설계)에 따라 docs/PRD-v3-draft.md가 이 문서를 대체한다. 기록으로만 남긴다.
+
 > 상태: **초안**. Max의 검토 전이다. 지금 기준 문서는 docs/PRD.md이고, 이 문서는 그것을 바꾸지 않는다.
 > 작성: 2026-11-29, Claude(기획 보조). 근거 자료: docs/textbook-notes/sogang-1a.md(교재 분석), 지금 앱(index.html, content/words.json, NIGHT_LOG.md, BACKLOG.md).
 > 이번 문서는 Max의 지시에 따라 핵심 테스터의 피드백과 "테스터 기준" 판단 문장을 적용하지 않았다.
