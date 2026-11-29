@@ -12,3 +12,6 @@ Thumbs.db
 # 테스터 피드백은 로컬 전용 (공개 저장소)
 feedback/*
 !feedback/README.md
+
+# 로컬 작업 지시서 (개인 내용, 공개 저장소에 올리지 않음)
+stamp-prompt.md
