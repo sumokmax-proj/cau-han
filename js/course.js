@@ -59,8 +59,8 @@ else if(s.t==='listen'){const pool=s.pool.map(ch=>letterOf(u,ch)).filter(Boolean
 else if(s.t==='read'){const pool=s.pool.map(k=>vocabOf(u,k)).filter(Boolean);if(pool.length>2)shuf(pool).slice(0,s.n||pool.length).forEach(V=>out.push(qRead(pool,V)));}
 else if(s.t==='build')out.push({t:'build',target:s.target,cons:shuf(s.cons),vows:shuf(s.vows),c:null,v:null});
 else if(s.t==='pair'){const ans=Math.random()<.5?s.a:s.b;out.push({t:'pair',opts:shuf([s.a,s.b]),ans,say:ans,pick:-1});}
-else if(s.t==='batchim')out.push({t:'batchim',base:s.base,fin:s.fin,vi:s.vi,res:addFin(s.base,s.fin)});
-else if(s.t==='bridge'){const ex=bridgeEx(s.fin);if(ex.length)out.push({t:'bridge',fin:s.fin,vi:s.vi,ex});}
+else if(s.t==='batchim')out.push({t:'batchim',base:s.base,fin:s.fin,vi:s.vi,note:s.note,res:addFin(s.base,s.fin)});
+else if(s.t==='bridge'){const ex=bridgeEx(s.fin);if(ex.length)out.push({t:'bridge',fin:s.fin,vi:s.vi,note:s.note,ex});}
 else if(s.t==='check')checkQs(u,s.n||8).forEach(q=>out.push(q));});
 return out;};
 

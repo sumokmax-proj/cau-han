@@ -1,0 +1,61 @@
+{
+  "id": "H3",
+  "level": 0,
+  "title": { "vi": "Phụ âm bật hơi ㅋ ㅌ ㅍ ㅊ ㅎ và phụ âm cuối -c -p", "ko": "격음 ㅋ ㅌ ㅍ ㅊ ㅎ, 받침 ㄱ ㅂ ㄹ" },
+  "can": { "vi": "Đọc từ mượn như 커피, phân biệt âm bật hơi", "ko": "커피 같은 외래어를 읽고 격음을 구별한다" },
+  "stamp": "커",
+  "letters": [
+    { "ch": "ㅋ", "say": "카", "hint": "kh, bật hơi mạnh", "reviewed": false },
+    { "ch": "ㅌ", "say": "타", "hint": "th, bật hơi", "reviewed": false },
+    { "ch": "ㅍ", "say": "파", "hint": "p bật hơi mạnh (không phải ph)", "reviewed": false },
+    { "ch": "ㅊ", "say": "차", "hint": "ch bật hơi", "reviewed": false },
+    { "ch": "ㅎ", "say": "하", "hint": "h", "reviewed": false }
+  ],
+  "vocab": [
+    { "k": "커피", "vi": "cà phê", "origin": "loan", "reviewed": false },
+    { "k": "피자", "vi": "pizza", "origin": "loan", "reviewed": false },
+    { "k": "토마토", "vi": "cà chua", "origin": "loan", "reviewed": false },
+    { "k": "치즈", "vi": "phô mai", "origin": "loan", "reviewed": false },
+    { "k": "바나나", "vi": "chuối", "origin": "loan", "reviewed": false },
+    { "k": "피아노", "vi": "đàn piano", "origin": "loan", "reviewed": false }
+  ],
+  "lessons": [
+    {
+      "id": "H3-1",
+      "title": { "vi": "Âm bật hơi ㅋ ㅌ ㅍ ㅊ ㅎ", "ko": "격음 ㅋ ㅌ ㅍ ㅊ ㅎ" },
+      "steps": [
+        { "t": "intro", "vi": "Thêm một nét vào ㄱ ㄷ ㅂ ㅈ thì thành âm bật hơi: đọc mạnh, có luồng hơi đi ra. Đặt tay trước miệng sẽ thấy hơi.", "ko": "ㄱ ㄷ ㅂ ㅈ에 획을 더하면 격음이 된다. 숨을 세게 내보내며 읽는다." },
+        { "t": "letter", "ch": "ㅋ" }, { "t": "letter", "ch": "ㅌ" }, { "t": "letter", "ch": "ㅍ" }, { "t": "letter", "ch": "ㅊ" }, { "t": "letter", "ch": "ㅎ" },
+        { "t": "pair", "a": "가", "b": "카" },
+        { "t": "pair", "a": "다", "b": "타" },
+        { "t": "pair", "a": "바", "b": "파" },
+        { "t": "build", "target": "코", "cons": ["ㄱ", "ㅋ", "ㅎ"], "vows": ["ㅗ", "ㅓ", "ㅜ"] },
+        { "t": "build", "target": "피", "cons": ["ㅂ", "ㅍ", "ㅁ"], "vows": ["ㅣ", "ㅡ", "ㅏ"] }
+      ]
+    },
+    {
+      "id": "H3-2",
+      "title": { "vi": "Đọc từ mượn", "ko": "외래어 읽기" },
+      "steps": [
+        { "t": "intro", "vi": "Nhiều từ tiếng Hàn mượn từ tiếng Anh. Đọc to lên là đoán được nghĩa.", "ko": "영어에서 온 단어가 많다. 소리 내어 읽으면 뜻을 짐작할 수 있다." },
+        { "t": "read", "pool": ["커피", "피자", "토마토", "치즈", "바나나", "피아노"], "n": 6 },
+        { "t": "listen", "pool": ["ㅋ", "ㅌ", "ㅍ", "ㅊ", "ㅎ"], "n": 4 }
+      ]
+    },
+    {
+      "id": "H3-3",
+      "title": { "vi": "Phụ âm cuối ㄱ ㅂ ㄹ", "ko": "받침 ㄱ ㅂ ㄹ" },
+      "steps": [
+        { "t": "batchim", "base": "가", "fin": "ㄱ", "vi": "-c" },
+        { "t": "bridge", "fin": "ㄱ", "vi": "-c / -ch" },
+        { "t": "batchim", "base": "가", "fin": "ㅂ", "vi": "-p" },
+        { "t": "bridge", "fin": "ㅂ", "vi": "-p" },
+        { "t": "batchim", "base": "가", "fin": "ㄹ", "note": { "vi": "ㄹ ở cuối đọc là l (đầu lưỡi chạm lợi), tiếng Việt không có âm cuối này.", "ko": "받침 ㄹ은 l로 읽는다. 베트남어에는 없는 끝소리다." } },
+        { "t": "bridge", "fin": "ㄹ", "vi": "-t", "note": { "vi": "Điều thú vị: đọc là l, nhưng trong từ Hán Hàn, ㄹ cuối ứng với -t của âm Hán Việt.", "ko": "재미있는 점: 소리는 l이지만, 한자어의 받침 ㄹ은 Hán Việt의 -t와 대응한다." } },
+        { "t": "pair", "a": "각", "b": "갈" }
+      ]
+    },
+    { "id": "H3-4", "title": { "vi": "Kiểm tra bài", "ko": "과 점검" }, "steps": [{ "t": "check", "n": 8 }] }
+  ],
+  "reviewed": false
+}
