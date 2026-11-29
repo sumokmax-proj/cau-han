@@ -5,6 +5,10 @@ const path = require('node:path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
+
+// 연 jsdom 창은 파일의 테스트가 끝나면 닫는다(리소스 로더가 남아 프로세스가 늦게 끝나는 것 방지)
+const opened = [];
+try { require('node:test').after(() => opened.splice(0).forEach((d) => { try { d.window.close(); } catch (e) { /* 이미 닫힘 */ } })); } catch (e) { /* node:test 밖(walkthrough) */ }
 const HTML = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 const diskFetch = async (url) => {
@@ -14,12 +18,17 @@ const diskFetch = async (url) => {
   return { ok: true, status: 200, json: async () => JSON.parse(buf.toString('utf8')), blob: async () => buf };
 };
 
+// index.html의 <script src="js/…"> 를 파일 내용으로 바꿔 끼운다(브라우저처럼 순서대로 실행되고 전역 const를 공유한다).
+// jsdom의 리소스 로딩을 쓰지 않아 빠르고 네트워크에 나가지 않는다.
+const inlineScripts = (html) => html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) =>
+  '<script>' + fs.readFileSync(path.join(ROOT, src), 'utf8').replace(/<\/script/gi, '<\/script') + '</script>');
+
 async function openApp(opts = {}) {
   const errors = [];
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', (e) => errors.push(`jsdomError: ${e.message}`));
   virtualConsole.on('error', (...args) => errors.push(`console.error: ${args.join(' ')}`));
-  const dom = new JSDOM(opts.html || HTML, {
+  const dom = new JSDOM(inlineScripts(opts.html || HTML), {
     url: 'http://localhost/',
     runScripts: 'dangerously',
     pretendToBeVisual: true,
@@ -34,6 +43,7 @@ async function openApp(opts = {}) {
       window.addEventListener('unhandledrejection', (ev) => errors.push(`unhandledrejection: ${ev.reason}`));
     },
   });
+  opened.push(dom);
   const { window } = dom;
   const app = window.document.getElementById('app');
   // 첫 화면(또는 읽기 실패 안내)이 그려질 때까지 기다린다
