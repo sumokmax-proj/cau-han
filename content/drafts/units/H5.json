@@ -1,0 +1,68 @@
+{
+  "id": "H5",
+  "level": 0,
+  "title": { "vi": "Các nguyên âm còn lại và nối âm", "ko": "남은 모음과 연음 맛보기" },
+  "can": { "vi": "Đọc được mọi nguyên âm tiếng Hàn", "ko": "한국어의 모든 모음을 읽는다" },
+  "stamp": "와",
+  "letters": [
+    { "ch": "ㅐ", "say": "애", "hint": "e, mở miệng rộng", "alike": "e", "reviewed": false },
+    { "ch": "ㅔ", "say": "에", "hint": "ê; ngày nay ㅐ và ㅔ đọc gần như giống nhau", "alike": "e", "reviewed": false },
+    { "ch": "ㅒ", "say": "얘", "hint": "ye", "alike": "ye", "reviewed": false },
+    { "ch": "ㅖ", "say": "예", "hint": "yê", "alike": "ye", "reviewed": false },
+    { "ch": "ㅘ", "say": "와", "hint": "oa", "reviewed": false },
+    { "ch": "ㅝ", "say": "워", "hint": "uơ", "reviewed": false },
+    { "ch": "ㅟ", "say": "위", "hint": "uy", "reviewed": false },
+    { "ch": "ㅢ", "say": "의", "hint": "ưi", "reviewed": false },
+    { "ch": "ㅚ", "say": "외", "hint": "uê", "alike": "we", "reviewed": false },
+    { "ch": "ㅙ", "say": "왜", "hint": "uê (gần như ㅚ)", "alike": "we", "reviewed": false },
+    { "ch": "ㅞ", "say": "웨", "hint": "uê (gần như ㅚ)", "alike": "we", "reviewed": false }
+  ],
+  "vocab": [
+    { "k": "사과", "vi": "quả táo", "origin": "native", "reviewed": false },
+    { "k": "의자", "vi": "cái ghế", "origin": "native", "reviewed": false },
+    { "k": "돼지", "vi": "con lợn", "origin": "native", "reviewed": false },
+    { "k": "가위", "vi": "cái kéo", "origin": "native", "reviewed": false },
+    { "k": "귀", "vi": "cái tai", "origin": "native", "reviewed": false },
+    { "k": "개", "vi": "con chó", "origin": "native", "reviewed": false },
+    { "k": "게", "vi": "con cua", "origin": "native", "reviewed": false },
+    { "k": "시계", "vi": "đồng hồ", "origin": "native", "reviewed": false },
+    { "k": "뭐", "vi": "cái gì", "origin": "native", "reviewed": false },
+    { "k": "왜", "vi": "tại sao", "origin": "native", "reviewed": false }
+  ],
+  "lessons": [
+    {
+      "id": "H5-1",
+      "title": { "vi": "ㅐ ㅔ ㅒ ㅖ", "ko": "모음 ㅐ ㅔ ㅒ ㅖ" },
+      "steps": [
+        { "t": "intro", "vi": "ㅐ và ㅔ khác nhau khi viết, nhưng người Hàn ngày nay đọc gần như giống nhau. Hãy nhớ cách viết theo từng từ.", "ko": "ㅐ와 ㅔ는 글자는 다르지만 요즘 한국 사람은 거의 같게 읽는다. 단어마다 어떻게 쓰는지 기억한다." },
+        { "t": "letter", "ch": "ㅐ" }, { "t": "letter", "ch": "ㅔ" }, { "t": "letter", "ch": "ㅒ" }, { "t": "letter", "ch": "ㅖ" },
+        { "t": "pair", "a": "아", "b": "애" },
+        { "t": "pair", "a": "어", "b": "에" },
+        { "t": "build", "target": "개", "cons": ["ㄱ", "ㅋ", "ㄲ"], "vows": ["ㅐ", "ㅏ", "ㅓ"] }
+      ]
+    },
+    {
+      "id": "H5-2",
+      "title": { "vi": "ㅘ ㅝ ㅟ ㅢ", "ko": "모음 ㅘ ㅝ ㅟ ㅢ" },
+      "steps": [
+        { "t": "intro", "vi": "Hai nguyên âm ghép lại thành một: ㅗ + ㅏ = ㅘ (oa), ㅜ + ㅓ = ㅝ (uơ).", "ko": "모음 두 개가 합쳐져 하나가 된다: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ." },
+        { "t": "letter", "ch": "ㅘ" }, { "t": "letter", "ch": "ㅝ" }, { "t": "letter", "ch": "ㅟ" }, { "t": "letter", "ch": "ㅢ" },
+        { "t": "listen", "pool": ["ㅘ", "ㅝ", "ㅟ", "ㅢ"], "n": 4 },
+        { "t": "build", "target": "귀", "cons": ["ㄱ", "ㄴ", "ㅋ"], "vows": ["ㅟ", "ㅢ", "ㅝ"] },
+        { "t": "read", "pool": ["사과", "의자", "가위", "귀", "뭐"], "n": 4 }
+      ]
+    },
+    {
+      "id": "H5-3",
+      "title": { "vi": "ㅚ ㅙ ㅞ và nối âm", "ko": "ㅚ ㅙ ㅞ와 연음" },
+      "steps": [
+        { "t": "intro", "vi": "ㅚ ㅙ ㅞ viết khác nhau nhưng đọc gần như giống nhau: uê.", "ko": "ㅚ ㅙ ㅞ는 쓰는 법은 다르지만 거의 같게 읽는다." },
+        { "t": "letter", "ch": "ㅚ" }, { "t": "letter", "ch": "ㅙ" }, { "t": "letter", "ch": "ㅞ" },
+        { "t": "intro", "vi": "Nối âm: nếu chữ sau bắt đầu bằng ㅇ (không đọc), phụ âm cuối của chữ trước được đọc sang chữ sau. 이름이 đọc là [이르미].", "ko": "연음: 뒤 글자가 소리 없는 ㅇ으로 시작하면 앞 글자의 받침이 뒤로 넘어가 읽힌다. 이름이 → [이르미]." },
+        { "t": "read", "pool": ["돼지", "개", "게", "시계", "왜"], "n": 4 }
+      ]
+    },
+    { "id": "H5-4", "title": { "vi": "Kiểm tra bài", "ko": "과 점검" }, "steps": [{ "t": "check", "n": 8 }] }
+  ],
+  "reviewed": false
+}

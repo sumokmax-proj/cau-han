@@ -1,0 +1,64 @@
+{
+  "id": "H6",
+  "level": 0,
+  "title": { "vi": "Đọc biển hiệu, thực đơn và cây cầu đầu tiên", "ko": "실물 읽기(간판·메뉴·역)와 첫 다리" },
+  "can": { "vi": "Đọc thực đơn và biển ở ga tàu điện ngầm", "ko": "메뉴와 지하철역 표지를 읽는다" },
+  "stamp": "밥",
+  "letters": [],
+  "vocab": [
+    { "k": "비빔밥", "vi": "cơm trộn", "origin": "native", "reviewed": false },
+    { "k": "김밥", "vi": "cơm cuộn rong biển", "origin": "native", "reviewed": false },
+    { "k": "라면", "vi": "mì gói", "origin": "loan", "reviewed": false },
+    { "k": "물", "vi": "nước", "origin": "native", "reviewed": false },
+    { "k": "화장실", "vi": "nhà vệ sinh", "origin": "sino-unchecked", "reviewed": false },
+    { "k": "출구", "vi": "lối ra", "origin": "sino-unchecked", "reviewed": false },
+    { "k": "입구", "vi": "lối vào", "origin": "sino-unchecked", "reviewed": false },
+    { "k": "지하철", "vi": "tàu điện ngầm", "origin": "sino-unchecked", "reviewed": false },
+    { "k": "편의점", "vi": "cửa hàng tiện lợi", "origin": "sino-unchecked", "reviewed": false },
+    { "k": "은행", "vi": "ngân hàng", "origin": "sino-unchecked", "reviewed": false },
+    { "k": "서울", "vi": "Seoul", "origin": "name", "reviewed": false },
+    { "k": "부산", "vi": "Busan", "origin": "name", "reviewed": false }
+  ],
+  "lessons": [
+    {
+      "id": "H6-1",
+      "title": { "vi": "Nhiều chữ cuối, ít âm cuối", "ko": "받침 대표음" },
+      "steps": [
+        { "t": "intro", "vi": "Có nhiều phụ âm cuối nhưng chỉ có 7 âm cuối. ㄷ ㅅ ㅈ ㅊ ㅌ ㅎ ở cuối đều đọc như -t, ㅋ ㄲ như -c, ㅍ như -p.", "ko": "받침 글자는 많지만 소리는 7개뿐이다. ㄷ ㅅ ㅈ ㅊ ㅌ ㅎ 받침은 모두 t, ㅋ ㄲ은 k, ㅍ은 p로 읽는다." },
+        { "t": "batchim", "base": "가", "fin": "ㄷ", "vi": "-t" },
+        { "t": "batchim", "base": "가", "fin": "ㅅ", "vi": "-t" },
+        { "t": "batchim", "base": "가", "fin": "ㅈ", "vi": "-t" },
+        { "t": "batchim", "base": "바", "fin": "ㅍ", "vi": "-p" },
+        { "t": "pair", "a": "갓", "b": "각" },
+        { "t": "pair", "a": "밥", "b": "밭" }
+      ]
+    },
+    {
+      "id": "H6-2",
+      "title": { "vi": "Đọc thực đơn", "ko": "메뉴 읽기" },
+      "steps": [
+        { "t": "intro", "vi": "Bạn đang ở một quán ăn ở Hàn Quốc. Đọc thực đơn trên tường.", "ko": "한국 식당에 있다. 벽에 붙은 메뉴를 읽어 보자." },
+        { "t": "read", "pool": ["비빔밥", "김밥", "라면", "물"], "n": 4 }
+      ]
+    },
+    {
+      "id": "H6-3",
+      "title": { "vi": "Đọc biển ở ga tàu điện ngầm", "ko": "역과 거리 표지 읽기" },
+      "steps": [
+        { "t": "intro", "vi": "Bạn vừa xuống ga tàu điện ngầm. Đọc các biển chỉ dẫn.", "ko": "지하철역에 내렸다. 안내 표지를 읽어 보자." },
+        { "t": "read", "pool": ["화장실", "출구", "입구", "지하철", "편의점", "은행", "서울", "부산"], "n": 6 }
+      ]
+    },
+    {
+      "id": "H6-4",
+      "title": { "vi": "Cây cầu đầu tiên: âm Hán Việt", "ko": "첫 다리: Hán Việt 음" },
+      "steps": [
+        { "t": "intro", "vi": "Bạn đã đọc được chữ Hàn! Nhiều từ tiếng Hàn có gốc chữ Hán. Đọc từng âm, nghĩ đến âm Hán Việt, bạn sẽ đoán được nghĩa.", "ko": "이제 한글을 읽을 수 있다! 한국어 단어에는 한자에서 온 것이 많다. 음절마다 Hán Việt 음을 떠올리면 뜻을 짐작할 수 있다." },
+        { "t": "word", "k": "확인", "note": { "vi": "확 → xác, 인 → nhận. Bạn đã biết từ này bằng tiếng Việt rồi.", "ko": "확 → xác, 인 → nhận. 베트남어로 이미 아는 단어다." } },
+        { "t": "intro", "vi": "Từ Hán Hàn chỉ kết thúc bằng 6 phụ âm cuối: ㄱ ㄴ ㄹ ㅁ ㅂ ㅇ. Từ cấp sau, mỗi bài sẽ có vài cây cầu như thế này.", "ko": "한자어는 받침이 ㄱ ㄴ ㄹ ㅁ ㅂ ㅇ 6개로만 끝난다. 다음 단계부터 과마다 이런 다리가 몇 개씩 나온다." }
+      ]
+    },
+    { "id": "H6-5", "title": { "vi": "Kiểm tra bài", "ko": "과 점검" }, "steps": [{ "t": "check", "n": 8 }] }
+  ],
+  "reviewed": false
+}

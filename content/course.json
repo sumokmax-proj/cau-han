@@ -65,6 +65,15 @@
     "H3": {
       "file": "content/drafts/units/H3.json"
     },
+    "H4": {
+      "file": "content/drafts/units/H4.json"
+    },
+    "H5": {
+      "file": "content/drafts/units/H5.json"
+    },
+    "H6": {
+      "file": "content/drafts/units/H6.json"
+    },
     "W1": {
       "type": "words"
     }

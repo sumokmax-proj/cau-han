@@ -1,0 +1,62 @@
+{
+  "id": "H4",
+  "level": 0,
+  "title": { "vi": "Phụ âm căng ㄲ ㄸ ㅃ ㅆ ㅉ, nghe phân biệt 3 bộ âm", "ko": "경음 ㄲ ㄸ ㅃ ㅆ ㅉ, 평음·격음·경음 듣기 구분" },
+  "can": { "vi": "Nghe và phân biệt 가 · 카 · 까", "ko": "가 · 카 · 까를 듣고 구별한다" },
+  "stamp": "까",
+  "letters": [
+    { "ch": "ㄲ", "say": "까", "hint": "k căng, không bật hơi", "reviewed": false },
+    { "ch": "ㄸ", "say": "따", "hint": "gần giống t tiếng Việt", "reviewed": false },
+    { "ch": "ㅃ", "say": "빠", "hint": "p căng, không bật hơi", "reviewed": false },
+    { "ch": "ㅆ", "say": "싸", "hint": "x đọc mạnh, căng", "reviewed": false },
+    { "ch": "ㅉ", "say": "짜", "hint": "ch căng, không bật hơi", "reviewed": false }
+  ],
+  "vocab": [
+    { "k": "아빠", "vi": "bố (thân mật)", "origin": "native", "reviewed": false },
+    { "k": "오빠", "vi": "anh (em gái gọi)", "origin": "native", "reviewed": false },
+    { "k": "토끼", "vi": "con thỏ", "origin": "native", "reviewed": false },
+    { "k": "꼬리", "vi": "cái đuôi", "origin": "native", "reviewed": false },
+    { "k": "아저씨", "vi": "chú", "origin": "native", "reviewed": false },
+    { "k": "가짜", "vi": "đồ giả", "origin": "native", "reviewed": false }
+  ],
+  "lessons": [
+    {
+      "id": "H4-1",
+      "title": { "vi": "Phụ âm căng ㄲ ㄸ ㅃ ㅆ ㅉ", "ko": "경음 ㄲ ㄸ ㅃ ㅆ ㅉ" },
+      "steps": [
+        { "t": "intro", "vi": "Viết đôi ㄱ ㄷ ㅂ ㅅ ㅈ thì thành âm căng: cổ họng căng lên, không có luồng hơi bật ra.", "ko": "ㄱ ㄷ ㅂ ㅅ ㅈ을 두 번 쓰면 경음이 된다. 목을 긴장시키고 숨을 내보내지 않는다." },
+        { "t": "letter", "ch": "ㄲ" }, { "t": "letter", "ch": "ㄸ" }, { "t": "letter", "ch": "ㅃ" }, { "t": "letter", "ch": "ㅆ" }, { "t": "letter", "ch": "ㅉ" },
+        { "t": "build", "target": "꼬", "cons": ["ㄱ", "ㄲ", "ㅋ"], "vows": ["ㅗ", "ㅓ", "ㅜ"] },
+        { "t": "build", "target": "싸", "cons": ["ㅅ", "ㅆ", "ㅈ"], "vows": ["ㅏ", "ㅓ", "ㅣ"] },
+        { "t": "listen", "pool": ["ㄲ", "ㄸ", "ㅃ", "ㅆ", "ㅉ"], "n": 4 }
+      ]
+    },
+    {
+      "id": "H4-2",
+      "title": { "vi": "Thường · bật hơi · căng", "ko": "평음 · 격음 · 경음" },
+      "steps": [
+        { "t": "intro", "vi": "Tiếng Hàn có 3 bộ âm: thường (ㄱ), bật hơi (ㅋ), căng (ㄲ). Đây là chỗ người Việt hay nhầm nhất, nên nghe nhiều lần là bình thường.", "ko": "한국어에는 평음(ㄱ), 격음(ㅋ), 경음(ㄲ) 세 가지가 있다. 베트남 학습자가 가장 헷갈리는 곳이라 여러 번 듣는 것이 정상이다." },
+        { "t": "pair", "a": "가", "b": "까" },
+        { "t": "pair", "a": "카", "b": "까" },
+        { "t": "pair", "a": "다", "b": "따" },
+        { "t": "pair", "a": "타", "b": "따" },
+        { "t": "pair", "a": "바", "b": "빠" },
+        { "t": "pair", "a": "파", "b": "빠" },
+        { "t": "pair", "a": "자", "b": "짜" },
+        { "t": "pair", "a": "차", "b": "짜" },
+        { "t": "pair", "a": "사", "b": "싸" }
+      ]
+    },
+    {
+      "id": "H4-3",
+      "title": { "vi": "Đọc từ có âm căng", "ko": "경음 단어 읽기" },
+      "steps": [
+        { "t": "read", "pool": ["아빠", "오빠", "토끼", "꼬리", "아저씨", "가짜"], "n": 5 },
+        { "t": "pair", "a": "달", "b": "딸" },
+        { "t": "pair", "a": "방", "b": "빵" }
+      ]
+    },
+    { "id": "H4-4", "title": { "vi": "Kiểm tra bài", "ko": "과 점검" }, "steps": [{ "t": "check", "n": 8 }] }
+  ],
+  "reviewed": false
+}

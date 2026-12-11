@@ -98,6 +98,37 @@ test('H1의 레슨 4개를 끝내면 과 도장이 찍히고 코스에 표시된
   assert.deepEqual(errors, []);
 });
 
+test('한글 4~6과(초안): 모든 레슨을 끝까지 진행하고, H6 다리 카드는 words.json 값을 보여 준다', async () => {
+  const { app, window, errors } = await openApp({ v3: { v: 3, start: 'H', draft: true } });
+  const lids = ['H4-1', 'H4-2', 'H4-3', 'H4-4', 'H5-1', 'H5-2', 'H5-3', 'H5-4', 'H6-1', 'H6-2', 'H6-3', 'H6-4', 'H6-5'];
+  let sawBridge = false;
+  for (const lid of lids) {
+    const uid = lid.split('-')[0];
+    assert.ok(window.eval(`startLesson('${uid}','${lid}')`), `${lid} 시작`);
+    window.eval('render()');
+    for (let i = 0; i < 300 && !q(app, '.done'); i++) {
+      const s = window.eval('step()');
+      if (s && s.t === 'word') { sawBridge = true; assert.match(app.textContent, /xác/); assert.match(app.textContent, /nhận/); }
+      if (s && s.t === 'listen') {
+        // 소리가 같은 글자(alike)는 같은 문제의 보기로 나오지 않는다
+        const al = s.opts.map((ch) => window.eval(`(findItem('L:${ch}')||{x:{}}).x.alike`)).filter(Boolean);
+        assert.equal(new Set(al).size, al.length, `${lid}: ${s.opts.join(',')}`);
+      }
+      if (s && (s.t === 'listen' || s.t === 'read' || s.t === 'pair') && s.pick < 0) clickOf(app.querySelectorAll('[data-act=lpick]')[s.opts.indexOf(s.ans)]);
+      else if (s && s.t === 'build' && !(s.c && s.v)) {
+        const code = s.target.charCodeAt(0) - 0xAC00;
+        clickOf(q(app, `[data-act=lbc][data-c="${'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(code / 588)]}"]`));
+        clickOf(q(app, `[data-act=lbv][data-c="${'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'[Math.floor((code % 588) / 28)]}"]`));
+      } else clickOf(q(app, '[data-act=lnext]'));
+    }
+    assert.ok(q(app, '.done'), `${lid} 완료 화면`);
+  }
+  assert.ok(sawBridge, 'H6 다리 카드가 나왔다');
+  const s3 = ls(app, 'cauhan-v3');
+  for (const u of ['H4', 'H5', 'H6']) assert.ok(s3.units[u], `${u} 과 도장`);
+  assert.deepEqual(errors, []);
+});
+
 test('복습: 기한이 된 글자 항목이 오늘 화면에 보이고 복습하면 단계가 오른다', async () => {
   const items = { 'L:ㅏ': { stage: 1, due: 1, ok: 1, no: 0 }, 'L:ㅓ': { stage: 1, due: 1, ok: 1, no: 0 } };
   const { app, window, errors } = await openApp({ v3: { v: 3, start: 'H', draft: true, items } });
