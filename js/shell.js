@@ -16,7 +16,7 @@ madeOk:'Đúng rồi! {x}',madeNo:'Bạn ghép được {m}. Âm đúng là {x}.
 lDone:'Xong bài!',lSum:'Đúng {ok}/{n}',revDone:'Ôn xong!',uStamp:'Con dấu hoàn thành bài',nextGo:'Bài tiếp',
 draftBanner:'BẢN NHÁP · chưa kiểm duyệt',draftT:'Xem bản nháp (chỉ trang /dev/)',on:'Bật',off:'Tắt',
 me:'Tôi',lessonsDone:'Bài học đã xong',unitsDone:'Bài lớn đã xong',unitStamps:'Con dấu bài học',
-exportT:'Chuyển tiến độ sang máy khác',expHint:'Sao chép đoạn mã này, mở Cầu Hàn ở máy khác rồi dán vào ô “Nhập tiến độ”.',
+exportT:'Chuyển tiến độ sang máy khác',expHint:'Sao chép đoạn mã này, mở {app} ở máy khác rồi dán vào ô “Nhập tiến độ”.',
 copyCode:'Sao chép mã',imp:'Nhập tiến độ',impGo:'Nhập',impSure:'Chạm lần nữa: tiến độ hiện tại sẽ bị thay thế',impOk:'Đã nhập tiến độ.',impBad:'Mã không hợp lệ.',
 restart:'Chọn lại điểm bắt đầu',hanjaT:'Hán tự',dictWords:'Từ Hán Hàn',learnedT:'Đã học',learnedNone:'Chưa học chữ hay từ nào trong lộ trình.',
 prWords:'Ôn từ Hán Hàn',prSoon:'Sắp có: Nghe · Đọc · Ngữ pháp · Hội thoại · Viết'
@@ -37,7 +37,7 @@ madeOk:'정답! {x}',madeNo:'만든 글자는 {m}. 정답은 {x}.',
 lDone:'레슨 완료!',lSum:'정답 {ok}/{n}',revDone:'복습 완료!',uStamp:'과 완료 도장',nextGo:'다음 레슨',
 draftBanner:'초안 · 검수 전',draftT:'초안 보기 (/dev/ 전용)',on:'켜짐',off:'꺼짐',
 me:'나',lessonsDone:'끝낸 레슨',unitsDone:'끝낸 과',unitStamps:'과 도장',
-exportT:'다른 기기로 진도 옮기기',expHint:'이 코드를 복사해 다른 기기의 Cầu Hàn에서 "진도 가져오기" 칸에 붙여 넣으세요.',
+exportT:'다른 기기로 진도 옮기기',expHint:'이 코드를 복사해 다른 기기의 {app}에서 "진도 가져오기" 칸에 붙여 넣으세요.',
 copyCode:'코드 복사',imp:'진도 가져오기',impGo:'가져오기',impSure:'한 번 더 누르면 지금 진도를 바꿔요',impOk:'진도를 가져왔어요.',impBad:'올바른 코드가 아니에요.',
 restart:'시작점 다시 고르기',hanjaT:'한자',dictWords:'한자어',learnedT:'배운 것',learnedNone:'코스에서 배운 글자·단어가 아직 없어요.',
 prWords:'한자어 복습',prSoon:'준비 중: 듣기 · 읽기 · 문법 · 대화 · 쓰기'
@@ -53,7 +53,7 @@ fb:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/>'};
 const TABS=[['home','tHome'],['course','tCourse'],['practice','tPractice'],['book','tDict'],['fb','tMe']];
 const TABOF={home:'home',course:'course',unit:'course',practice:'practice',book:'book',detail:'book',rules:'book',hanja:'book',learned:'book',fb:'fb',export:'fb'};
 const NOTAB=['ses','done','lesson','ldone'];
-const tabbar=()=>`<nav class="tabs" aria-label="Cầu Hàn">${TABS.map(([a,k])=>{const on=TABOF[scr]===a;
+const tabbar=()=>`<nav class="tabs" aria-label="${APP}">${TABS.map(([a,k])=>{const on=TABOF[scr]===a;
 return `<button data-act="${a}"${on?' class="on" aria-current="page"':''}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${IC[a]}</svg><span>${t(k)}</span></button>`;}).join('')}</nav>`;
 let openU=null;
 const ROUTES=['home','course','practice','book','fb','rules','hanja','learned','export','unit'];
@@ -119,7 +119,7 @@ ${us.length?`<h3>${t('unitStamps')}</h3><ul class="stamps">${us.map(id=>`<li>${u
 ${DEVSITE?`<div class="row2"><button class="btn2" data-act="draft" aria-pressed="${!!s3.draft}">${t('draftT')}: <b>${s3.draft?t('on'):t('off')}</b></button></div>`:''}`;};
 let impArm=false,impMsg='';
 const exportCode=()=>{let v1=null;try{v1=JSON.parse(localStorage.getItem(KEY));}catch(e){}return JSON.stringify({app:'cauhan',v:3,at:new Date().toISOString().slice(0,10),v1:v1||st,v3:s3});};
-const rExport=()=>`${sub(t('exportT'),'fb')}<p class="mut">${t('expHint')}</p><textarea id="exp" rows="4" readonly></textarea><button class="btn2" data-act="expcopy">${t('copyCode')}</button>
+const rExport=()=>`${sub(t('exportT'),'fb')}<p class="mut">${t('expHint',{app:APP})}</p><textarea id="exp" rows="4" readonly></textarea><button class="btn2" data-act="expcopy">${t('copyCode')}</button>
 <h3>${t('imp')}</h3><textarea id="imp" rows="4"></textarea><button class="btn2 danger" data-act="import">${impArm?t('impSure'):t('impGo')}</button>${impMsg?`<p class="okmsg">${impMsg}</p>`:''}`;
 /* 가져오기: v1은 지금과 같은 모양으로만 쓴다(main 코드도 읽을 수 있게). 모양이 틀리면 아무것도 쓰지 않는다. */
 const importCode=txt=>{let o;try{o=JSON.parse(txt);}catch(e){return false;}

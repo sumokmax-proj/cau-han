@@ -1,6 +1,8 @@
 /* Cầu Hàn — 단어 엔진과 화면. 여러 classic script가 전역 렉시컬 범위(const/let)를 공유한다. 빌드 없음. 순서: app.js → (v3 파일들) → boot.js */
 /* ---------- content: 단어는 content/words.json에서 읽는다. t: A same / B said differently / C false friend. reviewed:true만 보인다 ---------- */
 const D=[];
+/* 앱 이름(가제, Max 2026-12-11). 화면 머리, 탭 라벨, 진도 옮기기 안내에 쓴다. 저장 키(cauhan-*)는 이름과 상관없이 그대로 둔다 */
+const APP='한국어 공부앱';
 /* v3 화면·동작 등록부: shell.js가 채운다. POST는 화면을 그린 뒤 실행할 함수들 */
 const SCREENS={},ACTS={},POST=[];
 
@@ -162,7 +164,7 @@ return f.length?`<p class="fam">${t('sameRoot')}: ${f.map(x=>{const h=x.s.find(a
 const meta=(d,all)=>`<div class="meta">${badge(d)}<div class="mean"><span class="lab">${t('meaning')}</span><b>${d.vi}</b>${d.t!=='A'?` <span class="mut">(${t('hvSays')}: “${d.hv}”)</span>`:''}</div><p class="note">${d.n}</p>${fam(d,all)}</div>`;
 const sents=(d,more)=>{const sh=d.ex.slice(0,1+more),left=d.ex.length-sh.length;
 return `<div class="sents"><span class="lab">${t('real')}</span>${sh.map(e=>`<div class="sent">${spk(e[0],e[2])}<div><div class="kr">${hl(e[0],d.k)}</div><div class="vi">${e[1]}</div></div></div>`).join('')}${left>0?`<button class="btn2" data-act="more">${t('more')} (+${Math.min(2,left)})</button>`:''}</div>`;};
-const head=()=>`<div class="head"><h1>Cầu Hàn</h1><button class="lang" data-act="ui">${st.ui==='vi'?'KO':'VI'}</button></div>`;
+const head=()=>`<div class="head"><h1>${APP}</h1><button class="lang" data-act="ui">${st.ui==='vi'?'KO':'VI'}</button></div>`;
 const sub=(title,back)=>`<div class="sbar"><button class="x" data-act="${back||'home'}" aria-label="${t('back')}">‹</button><h2>${title}</h2></div>`;
 const stat=(v,l)=>`<div class="st"><b>${v}</b><span>${l}</span></div>`;
 
