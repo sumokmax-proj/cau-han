@@ -9,6 +9,7 @@ const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const course = read('content/course.json');
 const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const WORDS = new Set(read('content/words.json').filter((w) => w.reviewed === true).map((w) => w.k));
 const units = Object.entries(course.units).filter(([, u]) => u.file).map(([id, u]) => [id, read(u.file), u.file]);
 
 test('course.json: 모든 과 id는 단계 목록에 한 번씩, 파일 과는 존재한다', () => {
@@ -53,7 +54,8 @@ test('레슨 단계: 참조하는 글자·단어가 있고, 조합 문제는 보
           assert.ok(s.vows.includes(JUNG[Math.floor((code % 588) / 28)]), `${l.id}: ${s.target} 모음`);
         }
         if (s.t === 'intro') assert.ok(s.vi, `${l.id}: intro vi`);
-        assert.ok(['intro', 'letter', 'listen', 'read', 'build', 'pair', 'batchim', 'bridge', 'check'].includes(s.t), `${l.id}: 모르는 단계 ${s.t}`);
+        if (s.t === 'word') assert.ok(WORDS.has(s.k), `${l.id}: ${s.k}는 검수된 words.json 단어여야 한다`);
+        assert.ok(['intro', 'letter', 'listen', 'read', 'build', 'pair', 'batchim', 'bridge', 'word', 'check'].includes(s.t), `${l.id}: 모르는 단계 ${s.t}`);
       }
     }
   }

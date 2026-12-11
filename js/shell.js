@@ -147,6 +147,8 @@ return `<p class="q">${t('qBuild')}</p><div class="center">${synth?bigSay(s.targ
 <span class="lab">${t('vow')}</span><div class="grid3">${s.vows.map(v=>`<button class="opt kro${s.v===v?' sel':''}" data-act="lbv" data-c="${v}"${done?' disabled':''}>${v}</button>`).join('')}</div>${fbHtml(s)}`;}
 case 'batchim':return `<div class="eq kr"><button class="ex" data-act="lsay" data-t="${s.base}">${s.base}</button> + ${s.fin} = <button class="ex big" data-act="lsay" data-t="${s.res}">${s.res}</button></div><p class="lintro center">${s.note?esc(s.note[st.ui]||s.note.vi):t('bat',{v:`<b>${esc(s.vi)}</b>`})}</p>${nx}`;
 case 'bridge':return `<p class="lintro">${t('brT',{v:`<b>${esc(s.vi)}</b>`})}</p>${s.note?`<p class="mut">${esc(s.note[st.ui]||s.note.vi)}</p>`:''}<ul class="list">${s.ex.map(e=>`<li class="hrow"><span class="stp s2">${e.h}</span><div><span class="kr kbig">${e.ko}</span> → <b>${e.hv}</b><div class="mut">${e.w}</div></div></li>`).join('')}</ul>${nx}`;
+case 'word':return `${s.note?`<p class="lintro">${esc(s.note[st.ui]||s.note.vi)}</p>`:''}<div class="word"><span class="kw">${esc(s.d.k)}</span>${spk(s.d.k)}</div>
+<ul class="list">${s.d.s.map(x=>`<li class="hrow"><span class="stp s2">${x[1]}</span><div><span class="kr kbig">${x[0]}</span> → <b>${x[2]}</b></div></li>`).join('')}</ul><p class="lintro center"><b>${esc(s.d.vi)}</b></p>${nx}`;
 }return nx;};
 const rLesson=()=>{const s=step(),pct=Math.round(ls.i/ls.q.length*100);
 return `<div class="sbar"><button class="x" data-act="lquit" aria-label="${t('close')}">×</button><div class="prog"><i style="width:${pct}%"></i></div><span class="cnt">${ls.i+1}/${ls.q.length}</span></div>${draftBar()}${s.retry||s.rev?`<span class="tagr">${t('review')}</span>`:''}<div class="lstep">${rStep(s)}</div>`;};

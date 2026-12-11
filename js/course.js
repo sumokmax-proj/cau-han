@@ -43,7 +43,9 @@ const finOf=s=>{const x=s.charCodeAt(0)-0xAC00;return x>=0&&x<11172?JONG[x%28]:'
 const bridgeEx=fin=>{const out=[],got=new Set();D.forEach(d=>d.s.forEach(x=>{if(out.length<3&&finOf(x[0])===fin&&!got.has(x[0])){got.add(x[0]);out.push({ko:x[0],h:x[1],hv:x[2],w:d.k});}}));return out;};
 
 /* ---------- 문제 만들기 ---------- */
-const qListen=(pool,L)=>{const others=shuf(pool.filter(x=>x.ch!==L.ch&&x.say!==L.say)).slice(0,2);
+/* alike: 소리가 거의 같은 글자 묶음(ㅐ/ㅔ, ㅚ/ㅙ/ㅞ). 듣기 문제에서 서로 오답 보기로 내지 않는다 */
+const sameSound=(a,b)=>a.say===b.say||(!!a.alike&&a.alike===b.alike);
+const qListen=(pool,L)=>{const others=[];shuf(pool.filter(x=>x.ch!==L.ch&&!sameSound(x,L))).forEach(x=>{if(others.length<2&&!others.some(o=>sameSound(o,x)))others.push(x);});
 return{t:'listen',id:'L:'+L.ch,say:L.say,hint:L.hint,opts:shuf([L].concat(others)).map(x=>x.ch),ans:L.ch,pick:-1};};
 const qRead=(pool,V)=>{const others=shuf(pool.filter(x=>x.k!==V.k)).slice(0,2);
 return{t:'read',id:'V:'+V.k,k:V.k,opts:shuf([V].concat(others)).map(x=>x.vi),ans:V.vi,pick:-1};};
@@ -61,6 +63,7 @@ else if(s.t==='build')out.push({t:'build',target:s.target,cons:shuf(s.cons),vows
 else if(s.t==='pair'){const ans=Math.random()<.5?s.a:s.b;out.push({t:'pair',opts:shuf([s.a,s.b]),ans,say:ans,pick:-1});}
 else if(s.t==='batchim')out.push({t:'batchim',base:s.base,fin:s.fin,vi:s.vi,note:s.note,res:addFin(s.base,s.fin)});
 else if(s.t==='bridge'){const ex=bridgeEx(s.fin);if(ex.length)out.push({t:'bridge',fin:s.fin,vi:s.vi,note:s.note,ex});}
+else if(s.t==='word'){const d=D.find(x=>x.k===s.k);if(d)out.push({t:'word',d,note:s.note});}
 else if(s.t==='check')checkQs(u,s.n||8).forEach(q=>out.push(q));});
 return out;};
 
@@ -81,7 +84,7 @@ const startLesson=(uid,lid)=>{const u=UNITS[uid];if(!u||!vis(u))return false;con
 const q=expand(u,l.steps);if(!q.length)return false;ls={uid,lid,q,i:0,ok:0,n:0,review:false,stampNew:false};scr='lesson';log3('lstart',lid);save3();sayStep();return true;};
 const startReview=()=>{const q=reviewQs();if(!q.length)return false;q.forEach(x=>{x.rev=true;});ls={uid:null,lid:null,q,i:0,ok:0,n:0,review:true,stampNew:false};scr='lesson';log3('rstart');save3();sayStep();return true;};
 const step=()=>ls&&ls.q[ls.i];
-const sayStep=()=>{const s=step();if(!s)return;if(s.t==='listen'||s.t==='pair')say(s.say);else if(s.t==='letter')say(s.L.say);else if(s.t==='read')say(s.k);else if(s.t==='build')say(s.target);};
+const sayStep=()=>{const s=step();if(!s)return;if(s.t==='listen'||s.t==='pair')say(s.say);else if(s.t==='letter')say(s.L.say);else if(s.t==='read')say(s.k);else if(s.t==='word')say(s.d.k);else if(s.t==='build')say(s.target);};
 const answered=s=>s.t==='build'?!!(s.c&&s.v):s.pick>=0;
 const lessonPick=i=>{const s=step();if(!s||s.pick>=0)return;s.pick=i;const ok=s.opts[i]===s.ans;ls.n++;if(ok)ls.ok++;
 if(s.id&&!s.retry)itemSeen(s.id,ok,!!s.rev);
